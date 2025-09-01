@@ -1,0 +1,10 @@
+
+data_root: '/home/user1/data/webface12M'
+rec: '/home/user1/newdata/webface12M_train'
+color_space: 'RGB'
+num_classes: 587970
+num_image: 12111882
+
+
+repeated_sampling_cfg: null
+semi_sampling_cfg: null

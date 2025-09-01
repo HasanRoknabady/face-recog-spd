@@ -1,0 +1,126 @@
+/* ===================== THEME ===================== */
+:root{
+  --bg:#0e0f13; --surface:rgba(255,255,255,.06); --card:rgba(255,255,255,.08);
+  --text:#e8eaf1; --muted:#a7aec0; --primary:#7c5cff; --accent:#4de2c1;
+  --ok:#2dd4bf; --warn:#f59e0b; --danger:#ff6b6b; --border:rgba(255,255,255,.12);
+  --ring:rgba(124,92,255,.45); --shadow:0 10px 38px rgba(0,0,0,.45); --radius:16px;
+  --preview-h: 62vh;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; color:var(--text);
+  background:
+   radial-gradient(1200px 600px at 10% -10%, #15224a40, transparent),
+   radial-gradient(1000px 700px at 110% 10%, #2a1b6a40, transparent),
+   linear-gradient(180deg, #0b0c10, #0f1117);
+  font:15px/1.5 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Inter", "Sora", Arial, sans-serif;
+}
+
+.small{font-size:12px} .muted{color:var(--muted)} .hidden{display:none}
+.kbd{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12px; padding:2px 6px; border:1px solid var(--border); border-radius:6px; background:rgba(255,255,255,.04)}
+
+.app{display:grid; grid-template-columns:260px 1fr; min-height:100vh}
+.fade-in{animation:fade .5s ease both} @keyframes fade{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:translateY(0)}}
+.slide-up{animation:slideup .6s ease both} .delay-1{animation-delay:.08s}
+@keyframes slideup{from{opacity:0; transform:translateY(12px)}to{opacity:1; transform:translateY(0)}}
+.rise{animation:rise .5s ease both} @keyframes rise{from{opacity:0; transform:translateY(8px)}to{opacity:1; transform:translateY(0)}}
+
+/* Sidebar */
+.sidebar{position:sticky; top:0; padding:22px 14px; background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border-right:1px solid var(--border); backdrop-filter: blur(14px); display:flex; flex-direction:column; gap:14px}
+.brand{display:flex; gap:10px; align-items:center; padding:12px; border-radius:12px; background:var(--surface); box-shadow:var(--shadow)}
+.brand-logo{width:30px; height:30px}
+.brand-title{font-weight:800; letter-spacing:.3px}
+.nav{display:flex; flex-direction:column; gap:8px}
+.nav button{all:unset; display:flex; align-items:center; gap:10px; padding:12px 14px; border-radius:12px; color:var(--text); cursor:pointer}
+.nav button .ico{width:18px}
+.nav button.active{background:var(--card); border:1px solid var(--border); box-shadow:var(--shadow)}
+.nav button:focus-visible{outline:2px solid var(--ring); outline-offset:2px}
+.spacer{flex:1}
+.hr{height:1px; background:var(--border); margin:12px 0}
+
+/* Content */
+.content{padding:28px}
+.toolbar{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px}
+.title{font-size:20px; font-weight:700}
+.pill{padding:6px 10px; border-radius:999px; background:var(--surface); color:var(--muted); border:1px solid var(--border)}
+
+/* Grid + Cards */
+.grid{display:grid; gap:18px; grid-template-columns:repeat(12,1fr)}
+.card{grid-column:span 12; background:var(--card); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px; backdrop-filter: blur(10px)}
+@media (min-width:1100px){ .col-4{grid-column:span 4} .col-5{grid-column:span 5} .col-6{grid-column:span 6} .col-7{grid-column:span 7} .col-8{grid-column:span 8} .col-12{grid-column:span 12} }
+
+/* Form controls */
+.controls{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+.control{display:flex; flex-direction:column; gap:6px; min-width:160px}
+.control.wider{min-width:420px}
+.control label{font-size:12px; color:var(--muted)}
+.control input[type="text"], .control input[type="number"], .control input[type="range"], .control select{
+  background:rgba(255,255,255,.06); border:1px solid var(--border); color:var(--text); border-radius:10px; padding:8px 10px
+}
+
+/* Toggle switch */
+.switch{position:relative; display:inline-block; width:46px; height:26px}
+.switch input{display:none}
+.switch span{position:absolute; cursor:pointer; inset:0; background:rgba(255,255,255,.08); border:1px solid var(--border); border-radius:999px; transition:all .2s}
+.switch span:after{content:""; position:absolute; width:18px; height:18px; left:4px; top:3px; border-radius:50%; background:white; transition:all .2s}
+.switch input:checked + span{background:linear-gradient(180deg, #7e63ff, #6946ff); border-color:transparent}
+.switch input:checked + span:after{transform:translateX(20px)}
+
+/* Buttons */
+.btn{all:unset; cursor:pointer; padding:10px 14px; border-radius:12px; background:linear-gradient(180deg, #7e63ff, #6946ff); color:white; font-weight:600; letter-spacing:.2px; box-shadow:0 8px 20px rgba(124,92,255,.35); transition:transform .08s ease}
+.btn:active{transform:scale(.98)}
+.btn.secondary{background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04)); color:var(--text); border:1px solid var(--border); box-shadow:none}
+.btn.ghost{background:transparent; border:1px solid var(--border)}
+.btn.wide{width:100%; text-align:center}
+.btn:disabled{opacity:.6; cursor:not-allowed}
+.spinner{width:18px;height:18px;border:2px solid rgba(255,255,255,.2);border-top-color:white;border-radius:50%;animation:spin 1s linear infinite;display:inline-block;vertical-align:-3px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.row-inline{display:flex; gap:10px; align-items:center}
+
+/* Dropzone */
+.dz{position:relative; border:1.5px dashed var(--border); border-radius:16px; overflow:hidden; min-height:180px; display:flex; align-items:center; justify-content:center; text-align:center; padding:22px; background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.05))}
+.dz .dz-glow{position:absolute; inset:-40%; background:conic-gradient(from 180deg at 50% 50%, transparent, rgba(124,92,255,.25), transparent); filter:blur(32px); opacity:.0; transition:opacity .25s}
+.dz:hover .dz-glow, .dz.drag .dz-glow{opacity:.9}
+.dz input{display:none}
+
+/* Preview (fixed height) */
+.preview-wrap{position:relative; width:100%; height:var(--preview-h); border-radius:12px; overflow:hidden; background:#0b0c10; border:1px solid var(--border); display:flex; align-items:center; justify-content:center}
+.preview-wrap img{max-height:100%; max-width:100%; width:auto; height:auto; object-fit:contain}
+.preview-wrap.small{height:34vh}
+.skeleton{position:absolute; inset:0; background:linear-gradient(90deg, rgba(255,255,255,.04), rgba(255,255,255,.09), rgba(255,255,255,.04)); background-size:300% 100%; animation:skel 1.2s infinite; display:none}
+@keyframes skel{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+
+/* Segmented buttons */
+.seg{display:inline-flex; background:rgba(255,255,255,.06); border:1px solid var(--border); border-radius:12px; overflow:hidden; margin-bottom:10px}
+.seg-btn{all:unset; padding:8px 12px; cursor:pointer; color:var(--text)}
+.seg-btn.active{background:linear-gradient(180deg, #7e63ff, #6946ff)}
+
+/* Candidate list scrolls; preview never grows */
+.rows{display:flex; flex-direction:column; gap:10px; max-height:28vh; overflow:auto}
+.row{display:grid; grid-template-columns:64px 1fr 170px 90px; gap:12px; align-items:center; padding:10px; border:1px solid var(--border); border-radius:12px; background:rgba(255,255,255,.04)}
+.row .avatar{width:64px; height:64px; border-radius:12px; overflow:hidden; border:1px solid var(--border)}
+.row a{color:var(--accent); text-decoration:none}
+.row .score{font-weight:700}
+.row .score.ok{color:var(--ok)} .row .score.warn{color:var(--warn)}
+.copy{all:unset; cursor:pointer; font-size:12px; padding:6px 8px; border:1px solid var(--border); border-radius:8px; background:rgba(255,255,255,.05)}
+
+/* Raw JSON + toast */
+.json{white-space:pre-wrap; font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background:rgba(0,0,0,.35); padding:12px; border-radius:12px; border:1px solid var(--border); max-height:240px; overflow:auto}
+.toast{position:fixed; right:18px; bottom:18px; background:#1b1f2a; color:var(--text); border:1px solid var(--border); border-radius:12px; padding:10px 14px; box-shadow:var(--shadow); display:none; animation:fade .2s ease both}
+
+/* Collapsed sidebar */
+body.collapse .app{grid-template-columns:72px 1fr}
+body.collapse .sidebar .brand-title, body.collapse .sidebar .muted, body.collapse .sidebar .kbd, body.collapse .sidebar .wide, body.collapse .sidebar .hr{display:none}
+body.collapse .sidebar .nav button{justify-content:center}
+
+
+
+/* Winner banner in Compare tab */
+.winner{font-weight:700}
+.winner.good{color:var(--ok)}
+.winner.warn{color:var(--warn)}
+.winner.tie{color:var(--accent)}
+
+/* (keep your existing CSS; only a tiny addition for debug pre) */
+.json{white-space:pre-wrap; font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background:rgba(0,0,0,.35); padding:12px; border-radius:12px; border:1px solid var(--border); max-height:240px; overflow:auto}

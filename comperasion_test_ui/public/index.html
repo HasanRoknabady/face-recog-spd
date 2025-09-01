@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Bina • Face Recognition</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app fade-in">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="./logo.svg" alt="Bina logo" class="brand-logo" />
+        <div>
+          <div class="brand-title">Bina • Face App</div>
+          <div class="muted small">Offline-first demo UI</div>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav">
+        <button data-tab="identify" class="active"><span class="ico">🧾</span> Identify (1:N)</button>
+        <button data-tab="compare"><span class="ico">⚖️</span> Compare (1:N)</button>
+        <button data-tab="verify"><span class="ico">✅</span> Verify 1:1</button>
+        <button data-tab="settings"><span class="ico">⚙️</span> Settings</button>
+      </nav>
+
+      <div class="hr"></div>
+      <div class="muted small">Tip: Press <span class="kbd">Ctrl/⌘+V</span> to paste an image.</div>
+
+      <div class="spacer"></div>
+      <button id="btn-collapse" class="btn secondary wide">Toggle Sidebar</button>
+    </aside>
+
+    <main class="content">
+      <!-- Identify -->
+      <section id="tab-identify">
+        <div class="toolbar">
+          <div class="title slide-up">Identify (1:N)</div>
+          <div class="controls slide-up delay-1">
+            <div class="control">
+              <label>Min score: <span id="id-minscore-val">0.60</span></label>
+              <input id="id-minscore" type="range" min="0" max="1" step="0.01" value="0.6" />
+            </div>
+            <div class="control"><label>K nearest</label><input id="id-k" type="number" value="5" min="1" /></div>
+            <div class="control"><label>DBs (comma)</label><input id="id-dbs" type="text" value="celebrities" /></div>
+            <div class="control"><label>Distance</label><select id="id-metric"><option>cosine</option><option>euclidean</option></select></div>
+            <div class="control"><label>Model</label><input id="id-model" type="text" value="institute" /></div>
+            <div class="control"><label>Preview Fit</label><select id="id-fit"><option value="contain">Contain</option><option value="cover">Cover</option><option value="width">Fit width</option></select></div>
+            <div class="control"><label>Use Proxy</label><label class="switch"><input id="use-proxy" type="checkbox" checked /><span></span></label></div>
+            <div class="control"><label>&nbsp;</label><button id="btn-identify" class="btn" disabled><span class="spinner hidden" id="spin-identify"></span> Identify</button></div>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card col-4 rise">
+            <div id="dz-identify" class="dz" data-for="identify">
+              <div class="dz-glow"></div>
+              <div class="dz-text">
+                <div>Drop / Click to choose image</div>
+                <div class="muted small">Sends to 1:N identification</div>
+                <button class="btn secondary">Browse…</button>
+              </div>
+              <input type="file" accept="image/*" />
+            </div>
+
+            <div class="hr"></div>
+            <label class="row-inline"><input id="id-show-json" type="checkbox" /> <span class="muted">Show raw JSON</span></label>
+            <pre id="id-json" class="json hidden"></pre>
+
+            <div class="hr"></div>
+            <button class="btn ghost" id="id-reset">Reset</button>
+          </div>
+
+          <div class="card col-8 rise delay-1">
+            <div class="seg">
+              <button class="seg-btn active" data-view="orig" id="seg-orig">Original</button>
+              <button class="seg-btn" data-view="result" id="seg-result">Result</button>
+            </div>
+
+            <div class="preview-wrap" id="preview-wrap">
+              <img id="id-orig-image" alt="Original" />
+              <img id="id-result-image" alt="Result" class="hidden" />
+              <div class="skeleton" id="id-skel"></div>
+            </div>
+
+            <div class="hr"></div>
+            <div class="rows" id="id-rows"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Compare -->
+      <section id="tab-compare" class="hidden">
+        <div class="toolbar">
+          <div class="title">Compare (1:N): SPD+Attention+ResNet vs ArcFace</div>
+          <div class="controls">
+            <div class="control"><label>K nearest</label><input id="cmp-k" type="number" value="5" min="1" /></div>
+            <div class="control"><label>Min score</label><input id="cmp-min" type="number" step="0.01" value="0.40" /></div>
+            <div class="control"><label>DBs</label><input id="cmp-dbs" type="text" value="celebrities" /></div>
+            <div class="control"><label>Distance (yours)</label><select id="cmp-metric"><option>cosine</option><option>euclidean</option></select></div>
+            <div class="control"><label>Model (yours)</label><input id="cmp-model-left" type="text" value="institute" /></div>
+            <div class="control"><label>Model (ArcFace)</label><input id="cmp-model-right" type="text" value="model2" /></div>
+            <div class="control"><label>Use Proxy (both)</label><label class="switch"><input id="cmp-use-proxy" type="checkbox" checked /><span></span></label></div>
+            <div class="control"><label>&nbsp;</label><button id="btn-compare" class="btn" disabled><span class="spinner hidden" id="spin-compare"></span> Run Compare</button></div>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card col-4">
+            <div id="dz-compare" class="dz" data-for="compare">
+              <div class="dz-glow"></div>
+              <div class="dz-text">
+                <div>Drop / Click to choose image</div>
+                <div class="muted small">Calls both endpoints</div>
+                <button class="btn secondary">Browse…</button>
+              </div>
+              <input type="file" accept="image/*" />
+            </div>
+
+            <div class="hr"></div>
+            <div class="preview-wrap small"><img id="cmp-orig" alt="Original" /></div>
+
+            <div class="hr"></div>
+            <div class="metrics">
+              <div class="title small muted">Quick metrics</div>
+              <div id="cmp-metrics">
+                <div>Top-1 Score (Yours): <span id="cmp-top1-left">—</span></div>
+                <div>Top-1 Score (Arc): <span id="cmp-top1-right">—</span></div>
+                <div>Top-K Overlap (Jaccard): <span id="cmp-jaccard">—</span></div>
+              </div>
+            </div>
+
+            <div class="hr"></div>
+            <div class="row-inline">
+              <button id="cmp-dl-left"  class="btn ghost" disabled>Download CSV (Yours)</button>
+              <button id="cmp-dl-right" class="btn ghost" disabled>Download CSV (Arc)</button>
+            </div>
+
+            <div class="hr"></div>
+            <label class="row-inline"><input id="cmp-json-left-toggle"  type="checkbox" /> <span class="muted">Show JSON (Yours)</span></label>
+            <pre id="cmp-json-left"  class="json hidden"></pre>
+            <label class="row-inline"><input id="cmp-json-right-toggle" type="checkbox" /> <span class="muted">Show JSON (Arc)</span></label>
+            <pre id="cmp-json-right" class="json hidden"></pre>
+
+            <div class="hr"></div>
+            <label class="row-inline"><input id="cmp-debug-toggle" type="checkbox" /> <span class="muted">Show Debug</span></label>
+            <pre id="cmp-debug" class="json hidden"></pre>
+          </div>
+
+          <div class="card col-8">
+            <div class="grid" style="gap:16px">
+              <div class="col-6">
+                <div class="title">Your Model (SPD+Attention+ResNet)</div>
+                <div class="rows" id="cmp-rows-left"></div>
+              </div>
+              <div class="col-6">
+                <div class="title">ArcFace</div>
+                <div class="rows" id="cmp-rows-right"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Verify -->
+      <section id="tab-verify" class="hidden">
+        <div class="toolbar">
+          <div class="title">Verification (1:1)</div>
+          <div class="controls">
+            <div class="control"><label>Similarity</label><select id="v-metric"><option>cosine</option><option>euclidean</option></select></div>
+            <div class="control"><label>Threshold</label><input id="v-threshold" type="number" step="0.01" value="0.32" /></div>
+            <div class="control"><label>Use Proxy</label><label class="switch"><input id="use-proxy-ver" type="checkbox" checked /><span></span></label></div>
+            <div class="control"><label>&nbsp;</label><button id="btn-verify" class="btn" disabled><span class="spinner hidden" id="spin-verify"></span> Verify</button></div>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card col-5">
+            <div class="grid" style="gap:12px">
+              <div id="dz-v1" class="dz col-6" data-for="verify1">
+                <div class="dz-glow"></div><div class="dz-text">Image #1<button class="btn secondary">Browse…</button></div>
+                <input type="file" accept="image/*" />
+              </div>
+              <div id="dz-v2" class="dz col-6" data-for="verify2">
+                <div class="dz-glow"></div><div class="dz-text">Image #2<button class="btn secondary">Browse…</button></div>
+                <input type="file" accept="image/*" />
+              </div>
+            </div>
+
+            <div class="hr"></div>
+            <div class="row-inline">
+              <button class="btn ghost" id="v-swap">Swap</button>
+              <label class="row-inline"><input id="v-show-json" type="checkbox" /> <span class="muted">Show raw JSON</span></label>
+            </div>
+            <pre id="v-json" class="json hidden"></pre>
+          </div>
+
+          <div class="card col-7">
+            <div class="grid">
+              <div class="col-6"><div class="preview-wrap small"><img id="v-img1" /></div></div>
+              <div class="col-6"><div class="preview-wrap small"><img id="v-img2" /></div></div>
+            </div>
+            <div class="hr"></div>
+            <div id="v-result" class="result">Awaiting inputs…</div>
+            <div class="muted" id="v-detail"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings -->
+      <section id="tab-settings" class="hidden">
+        <div class="toolbar">
+          <div class="title">Settings</div>
+          <div class="pill">Client uses server proxy by default</div>
+        </div>
+        <div class="card col-12">
+          <div class="controls">
+            <div class="control wider"><label>Direct Identification endpoint (ONLY if proxy off)</label><input id="ep-identify" type="text" value="https://ai.api.fr.aiengines.ir/face-recognizer/upload-file"/></div>
+            <div class="control wider"><label>Direct Verification endpoint (ONLY if proxy off)</label><input id="ep-verify" type="text" value="https://ai.api.fr.aiengines.ir/face-verification/verify"/></div>
+            <div class="control wider"><label>Direct ArcFace Identification endpoint (ONLY if proxy off)</label><input id="ep-arcface" type="text" value="https://api.alavi.aiengines.ir/face-recognizer/upload-file"/></div>
+            <div class="control"><label>&nbsp;</label><button class="btn secondary" id="btn-save-config">Save</button></div>
+            <div class="muted small">ArcFace Bearer token is read on the <b>server</b> as <code>ARC_BEARER</code>.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
